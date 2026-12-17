@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Sample edition of Live Local, a community magazine from Corporate Communications. Turn the pages or download the PDF."
+    />
+    <meta name="theme-color" content="#0e1a2b" />
+    <title>Live Local · Sample Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230e1a2b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia' font-size='12' fill='%23e0c48a'%3ELL%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      html,
+      body {
+        background: #0e1a2b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" aria-busy="true">
+      <header class="toolbar">
+        <div class="brand-lockup">
+          <a
+            class="brand"
+            href="https://corpcommunications.ca"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="brand-name">Live Local</span>
+            <span class="brand-sep" aria-hidden="true">·</span>
+            <span class="brand-edition">Sample Edition</span>
+          </a>
+          <a
+            class="brand-org"
+            href="https://corpcommunications.ca"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Corporate Communications</a
+          >
+        </div>
+
+        <div class="pager">
+          <button type="button" id="btn-prev" class="icon-btn" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14.5 5.5 8 12l6.5 6.5" />
+            </svg>
+          </button>
+          <p id="indicator" role="status" aria-live="polite">Page 1 of 12</p>
+          <button type="button" id="btn-next" class="icon-btn" aria-label="Next page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9.5 5.5 16 12l-6.5 6.5" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="tool-cluster">
+          <button
+            type="button"
+            id="btn-contents"
+            class="text-btn"
+            aria-expanded="false"
+            aria-controls="drawer-contents"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 7h14M5 12h14M5 17h9" />
+            </svg>
+            <span class="btn-label">Contents</span>
+          </button>
+          <button
+            type="button"
+            id="btn-pages"
+            class="text-btn"
+            aria-expanded="false"
+            aria-controls="drawer-pages"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z" />
+            </svg>
+            <span class="btn-label">All Pages</span>
+          </button>
+          <span class="tool-divider" aria-hidden="true"></span>
+          <button type="button" id="btn-zoom-out" class="icon-btn" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg>
+          </button>
+          <p id="zoom-label">100%</p>
+          <button type="button" id="btn-zoom-in" class="icon-btn" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" /></svg>
+          </button>
+          <button
+            type="button"
+            id="btn-fullscreen"
+            class="icon-btn"
+            aria-label="Enter full screen"
+          >
+            <svg class="icon-expand" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5H5v4M15 5h4v4M19 15v4h-4M5 15v4h4" />
+            </svg>
+            <svg class="icon-compress" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 9H5M9 9V5M15 9h4M15 9V5M15 15h4M15 15v4M9 15H5M9 15v4" />
+            </svg>
+          </button>
+          <a
+            id="btn-download"
+            class="text-btn download"
+            href="/Live_Local_Magazine_Generic_Sample_12p.pdf"
+            download="Live_Local_Magazine_Generic_Sample_12p.pdf"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v10M8 11l4 4 4-4M6 19h12" />
+            </svg>
+            <span class="btn-label">Download PDF</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="stage">
+        <div id="scaler">
+          <div id="scene">
+            <div id="book" data-mode="desktop" data-spread="1" data-animating="false">
+              <div class="book-shadow"></div>
+              <div class="page left">
+                <div class="clip"><div class="shade"></div></div>
+              </div>
+              <div class="page right">
+                <div class="clip"><div class="shade"></div></div>
+              </div>
+              <div class="leaf" data-testid="leaf">
+                <div class="face front">
+                  <div class="clip"><div class="shade"></div></div>
+                </div>
+                <div class="face back">
+                  <div class="clip"><div class="shade"></div></div>
+                </div>
+              </div>
+              <div class="gutter" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <div id="backdrop" hidden></div>
+
+      <aside
+        id="drawer-contents"
+        class="drawer left"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contents-title"
+        hidden
+      >
+        <div class="drawer-head">
+          <div>
+            <p class="drawer-kicker">Sample Edition</p>
+            <h2 id="contents-title">Contents</h2>
+          </div>
+          <button type="button" class="icon-btn drawer-close" data-close aria-label="Close contents">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <ol id="toc-list" class="toc-list"></ol>
+        <p class="drawer-note">Arrow keys turn the page. Drag a corner, or click the outer edge.</p>
+      </aside>
+
+      <aside
+        id="drawer-pages"
+        class="drawer right"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pages-title"
+        hidden
+      >
+        <div class="drawer-head">
+          <div>
+            <p class="drawer-kicker">All Pages</p>
+            <h2 id="pages-title">Jump to a page</h2>
+          </div>
+          <button type="button" class="icon-btn drawer-close" data-close aria-label="Close pages">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <div id="thumb-grid" class="thumb-grid"></div>
+      </aside>
+
+      <div id="loader">
+        <p class="loader-kicker">Sample Edition</p>
+        <p class="loader-title">Live Local</p>
+        <p class="loader-sub">Opening the issue</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
